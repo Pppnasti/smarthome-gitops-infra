@@ -1,0 +1,25 @@
+# Проверка Pull Request до слияния: правила берутся из репозитория приложения.
+name: verify
+
+on:
+  pull_request:
+    paths: [canary/**]
+  push:
+    branches: [main]
+    paths: [canary/**]
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Pppnasti/smarthome-gitops
+          path: app-repo
+      - uses: ./app-repo/.github/actions/setup-conftest
+      - name: Проверка манифестов canary/
+        run: conftest test canary/*.yaml --policy app-repo/policy/manifests

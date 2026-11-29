@@ -1,0 +1,25 @@
+# Стабильный Ingress; копию с весом canary Argo Rollouts создаёт и удаляет сам.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: rules
+  namespace: gitops40-canary
+  labels:
+    app: rules
+    org.bstu.course: RSIOT
+    org.bstu.variant: "40"
+    org.bstu.slug: 230247-v40
+    org.bstu.student.id: "230247"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: rules.canary.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: rules-stable
+                port:
+                  number: 8120
